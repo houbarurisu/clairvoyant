@@ -1,0 +1,107 @@
+﻿<UserControl x:Class="Clairvoyant.WindowListView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Clairvoyant"
+             mc:Ignorable="d" 
+             d:DataContext="{d:DesignInstance Type=local:WindowListViewModel}"
+             d:DesignHeight="450" d:DesignWidth="800">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <local:WindowHandleConverter x:Key="WindowHandleConverter"/>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <DockPanel>
+        <DockPanel DockPanel.Dock="Top">
+            <Button Content="更新 &#x27f3;" Command="{Binding Path=ReloadCommand}" DockPanel.Dock="Right"/>
+            <Rectangle Fill="Transparent" Stroke="Transparent" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+        </DockPanel>
+
+        <ListView
+            ItemsSource="{Binding Path=WindowList}"
+            >
+            <ListView.ItemContainerStyle>
+                <Style TargetType="ListViewItem">
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding Path=HasError}" Value="true">
+                            <Setter Property="Background" Value="Pink"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </ListView.ItemContainerStyle>
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn>
+                        <GridViewColumnHeader Content="hWnd" HorizontalContentAlignment="Center"/>
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Path=WindowHandle, Converter={StaticResource ResourceKey=WindowHandleConverter}}"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <!--
+                    <GridViewColumn>
+                        <GridViewColumnHeader Content="PID" HorizontalContentAlignment="Center"/>
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Path=ProcessId}" HorizontalAlignment="Right"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    -->
+                    <GridViewColumn>
+                        <GridViewColumnHeader Content="プロセス" HorizontalContentAlignment="Center"/>
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Path=ProcessName}" HorizontalAlignment="Left"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn>
+                        <GridViewColumnHeader Content="タイトル" HorizontalContentAlignment="Center"/>
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Path=Title}" HorizontalAlignment="Stretch"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn Width="120">
+                        <GridViewColumnHeader Content="不透明度" HorizontalContentAlignment="Center"/>
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <Slider
+                                    Value="{Binding Path=Opacity}"
+                                    Minimum="0"
+                                    Maximum="255"
+                                    SmallChange="16" LargeChange="64"
+                                    Ticks="0,63,127,191,255"
+                                    TickPlacement="Both"
+                                    HorizontalAlignment="Stretch"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn>
+                        <GridViewColumnHeader Content="最前面" HorizontalContentAlignment="Center"/>
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <CheckBox IsChecked="{Binding Path=IsTopMost}" HorizontalAlignment="Center"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn>
+                        <GridViewColumnHeader Content="マウス透過" HorizontalContentAlignment="Center"/>
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <CheckBox IsChecked="{Binding Path=IsTransparent}" HorizontalAlignment="Center"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                </GridView>
+            </ListView.View>
+        </ListView>
+    </DockPanel>
+</UserControl>

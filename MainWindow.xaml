@@ -5,8 +5,10 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Clairvoyant"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
+        d:DataContext="{d:DesignInstance Type=local:MainViewModel}"
+        Title="Claivoyant（ウィンドウ透明化ツール）" Height="450" Width="920">
 
+    <Grid>
+        <local:WindowListView DataContext="{Binding Path=WindowList}"/>
     </Grid>
 </Window>
