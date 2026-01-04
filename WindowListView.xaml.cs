@@ -23,4 +23,15 @@ public partial class WindowListView : UserControl
 	{
 		InitializeComponent();
 	}
+
+	private void OnListViewItemDoubleClicked(object sender, MouseButtonEventArgs e)
+	{
+		if (sender is ListViewItem lvi)
+		{
+			if (lvi.DataContext is WindowStyleViewModel wsvm)
+			{
+				wsvm.ActivateCommand.Execute(null);
+			}
+		}
+	}
 }

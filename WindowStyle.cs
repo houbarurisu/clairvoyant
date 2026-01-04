@@ -158,6 +158,10 @@ internal class WindowStyle : NotifyPropertyChangedBase
 	[return: MarshalAs(UnmanagedType.Bool)]
 	private static extern bool SetWindowPos(IntPtr hWnd, IntPtr hWndInsertAfter, int X, int Y, int cx, int cy, uint uFlags);
 
+	[DllImport("user32.dll", SetLastError = true)]
+	[return: MarshalAs(UnmanagedType.Bool)]
+	private static extern bool SetForegroundWindow(IntPtr hWnd);
+
 	private static bool CheckedGetWindowLongPtr(IntPtr hWnd, int nIndex, out IntPtr dwLong)
 	{
 		dwLong = GetWindowLongPtr(hWnd, nIndex);
@@ -295,7 +299,9 @@ internal class WindowStyle : NotifyPropertyChangedBase
 	public bool Activate()
 	{
 		bool isSuccessful;
-		isSuccessful = SetWindowPos(this.WindowHandle, HWND_TOP, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE);
+		// isSuccessful = SetWindowPos(this.WindowHandle, HWND_TOP, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE);
+		isSuccessful = SetForegroundWindow(this.WindowHandle);
+		this._hasError = !isSuccessful;
 		return isSuccessful;
 	}
 
